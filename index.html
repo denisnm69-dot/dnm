@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur de caisse américaine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Calculateur de caisse américaine</h1>
+    <p>Dimensions intérieures selon le nombre de coffrets, avec visualisation 3D et simulation manuelle de la disposition.</p>
+  </header>
+  <main>
+    <section class="panneau">
+      <h2>Coffret</h2>
+      <label>Longueur (mm) <input id="longueur" type="number" value="300" min="1"></label>
+      <label>Largeur (mm) <input id="largeur" type="number" value="200" min="1"></label>
+      <label>Hauteur (mm) <input id="hauteur" type="number" value="150" min="1"></label>
+      <label>Nombre de coffrets <input id="nombre" type="number" value="24" min="1" max="5000"></label>
+
+      <h2>Caisse</h2>
+      <label>Épaisseur des parois (mm) <input id="epaisseur" type="number" value="15" min="0"></label>
+      <label>Jeu entre coffrets (mm) <input id="jeuCoffret" type="number" value="5" min="0"></label>
+      <label>Jeu coffret / paroi (mm) <input id="jeuParoi" type="number" value="10" min="0"></label>
+
+      <h2>Disposition</h2>
+      <label class="ligne">Mode
+        <select id="mode">
+          <option value="auto" selected>Automatique (volume minimal)</option>
+          <option value="manuel">Manuel (simuler la disposition)</option>
+        </select>
+      </label>
+      <div id="panneauManuel" class="manuel">
+        <label>Coffrets en X <input id="nx" type="number" value="4" min="1"></label>
+        <label>Coffrets en Y <input id="ny" type="number" value="3" min="1"></label>
+        <label>Couches en Z <input id="nz" type="number" value="2" min="1"></label>
+        <label class="ligne">Orientation <select id="orientation"></select></label>
+      </div>
+      <div id="erreur" class="erreur"></div>
+
+      <h2>Résultats</h2>
+      <dl class="resultats">
+        <dt>Intérieur (L×l×h)</dt><dd id="rInt">–</dd>
+        <dt>Extérieur (L×l×h)</dt><dd id="rExt">–</dd>
+        <dt>Disposition</dt><dd id="rDisp">–</dd>
+        <dt>Taux de remplissage</dt><dd id="rTaux">–</dd>
+        <dt>Places vides / total</dt><dd id="rVides">–</dd>
+      </dl>
+    </section>
+
+    <section class="vue">
+      <div class="barre">
+        <span class="indice">Glissez pour pivoter la caisse · molette pour zoomer</span>
+        <button id="reinitVue" type="button">Réinitialiser la vue</button>
+      </div>
+      <canvas id="vue3d"></canvas>
+    </section>
+  </main>
+  <script src="calcul.js"></script>
+  <script src="render3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

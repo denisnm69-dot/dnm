@@ -1,0 +1,124 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f2ede6;
+  color: #2d2a26;
+}
+header {
+  background: #4a3b2a;
+  color: #f7f2ea;
+  padding: 14px 24px;
+}
+header h1 { margin: 0; font-size: 1.3rem; }
+header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.85; }
+main {
+  display: flex;
+  gap: 16px;
+  padding: 16px 24px;
+  align-items: stretch;
+  min-height: calc(100vh - 90px);
+}
+.panneau {
+  width: 320px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #ddd2c2;
+  border-radius: 8px;
+  padding: 14px 18px;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px);
+}
+.panneau h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7a6a55;
+  border-bottom: 1px solid #e7ddcd;
+  padding-bottom: 4px;
+  margin: 16px 0 8px;
+}
+.panneau h2:first-child { margin-top: 0; }
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  margin: 6px 0;
+}
+label.ligne { display: block; }
+input, select {
+  width: 110px;
+  padding: 5px 7px;
+  border: 1px solid #cbbfa9;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  background: #fbf8f3;
+}
+select { width: 100%; margin-top: 4px; }
+.manuel {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+  background: #f7f1e8;
+  border: 1px dashed #cbbfa9;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+.manuel label { flex-direction: column; align-items: stretch; gap: 2px; }
+.manuel input { width: 100%; }
+.manuel .ligne { grid-column: 1 / -1; }
+.erreur {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #fbe4e4;
+  border: 1px solid #d9a0a0;
+  color: #8c2f2f;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.resultats { margin: 0; font-size: 0.88rem; }
+.resultats dt { color: #7a6a55; font-size: 0.78rem; margin-top: 6px; }
+.resultats dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vue {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ddd2c2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: #f7f1e8;
+  border-bottom: 1px solid #e7ddcd;
+}
+.indice { font-size: 0.8rem; color: #7a6a55; }
+button {
+  padding: 6px 12px;
+  border: 1px solid #b39c7d;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+button:hover { background: #f0e7d8; }
+canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 480px;
+  cursor: grab;
+  background: linear-gradient(#fdfbf7, #efe8dc);
+}
+canvas:active { cursor: grabbing; }
+@media (max-width: 900px) {
+  main { flex-direction: column; }
+  .panneau { width: 100%; max-height: none; }
+}
